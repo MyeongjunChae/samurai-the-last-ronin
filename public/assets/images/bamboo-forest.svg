@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="presentation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07100c"/><stop offset=".55" stop-color="#112319"/><stop offset="1" stop-color="#0a110d"/></linearGradient>
+    <radialGradient id="sun"><stop offset="0" stop-color="#eef2c9" stop-opacity=".95"/><stop offset=".35" stop-color="#c8d9a1" stop-opacity=".3"/><stop offset="1" stop-color="#c8d9a1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7efc3" stop-opacity=".4"/><stop offset="1" stop-color="#e7efc3" stop-opacity="0"/></linearGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a9b9a7" stop-opacity="0"/><stop offset=".5" stop-color="#a9b9a7" stop-opacity=".2"/><stop offset="1" stop-color="#a9b9a7" stop-opacity="0"/></linearGradient>
+    <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4137"/><stop offset="1" stop-color="#141a15"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <pattern id="bamboo" width="90" height="140" patternUnits="userSpaceOnUse">
+      <g stroke="#638a59" stroke-width="6" opacity=".5">
+        <path d="M18 0v140M68 0v140"/>
+      </g>
+      <g stroke="#3e5c3b" stroke-width="3" opacity=".55">
+        <path d="M8 30h22M58 88h22M8 98h22M58 18h22"/>
+      </g>
+      <g fill="#456b43" opacity=".4">
+        <path d="M28 54l26-18-8 24zM62 116l30-12-12 20z"/>
+      </g>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <circle cx="1250" cy="240" r="360" fill="url(#sun)" filter="url(#blur)"/>
+  <g opacity=".5">
+    <path d="M1110 0l-320 1080h210L1410 0z" fill="url(#ray)"/>
+    <path d="M1510 0l-260 1080h170L1700 0z" fill="url(#ray)"/>
+    <path d="M930 0L720 1080h100L1190 0z" fill="url(#ray)" opacity=".6"/>
+  </g>
+  <rect width="1920" height="1080" fill="url(#bamboo)" opacity=".7"/>
+  <g fill="#09110d">
+    <path d="M0 1080V760c180-10 290-50 420-120l80 440z"/>
+    <path d="M1920 1080V700c-180 30-320 80-420 190l-80 190z"/>
+  </g>
+  <g fill="none" stroke="#7c9a72" stroke-opacity=".45" stroke-width="9">
+    <path d="M110 0v1080M250 0v1080M400 0v1080M1510 0v1080M1660 0v1080M1810 0v1080M1090 0v1080"/>
+  </g>
+  <g fill="none" stroke="#476244" stroke-width="4" opacity=".7">
+    <path d="M70 190h80M210 360h80M360 120h80M1470 250h80M1620 410h80M1770 90h80M1050 430h80"/>
+    <path d="M110 300h40M250 580h40M400 700h40M1510 640h40M1660 260h40M1810 500h40"/>
+  </g>
+  <g>
+    <path d="M835 1080l105-520h40l105 520z" fill="url(#path)"/>
+    <g fill="#48513f" opacity=".7">
+      <path d="M900 930l40-20 50 24-14 20-36-10-34 12zM870 1040l56-24 62 24-18 20-44-10-40 12zM925 810l36-16 40 18-10 16-32-8-28 10z"/>
+    </g>
+  </g>
+  <g fill="#6f1a23" stroke="#3b0d12" stroke-width="6">
+    <path d="M795 680h94v-260h-94zM1030 680h94v-260h-94z"/>
+    <rect x="760" y="408" width="410" height="34" rx="8"/>
+    <rect x="730" y="352" width="470" height="38" rx="8"/>
+    <rect x="824" y="438" width="278" height="24"/>
+  </g>
+  <g filter="url(#soft)">
+    <rect x="-100" y="760" width="1000" height="110" fill="url(#fog)"/>
+    <rect x="700" y="860" width="1300" height="150" fill="url(#fog)"/>
+    <rect x="200" y="610" width="900" height="80" fill="url(#fog)"/>
+  </g>
+  <g fill="#c8d9a1" opacity=".5">
+    <circle cx="700" cy="640" r="3"/><circle cx="760" cy="710" r="2"/><circle cx="1180" cy="580" r="2"/><circle cx="1250" cy="690" r="3"/><circle cx="1390" cy="500" r="2"/>
+  </g>
+  <rect width="1920" height="1080" fill="#040806" opacity=".26"/>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".78"/></radialGradient>
+  <rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>

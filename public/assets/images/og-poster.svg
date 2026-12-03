@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">SAMURAI — The Last Ronin</title>
+  <desc id="desc">A lone ronin beneath a blood-red moon, with sakura petals and rain.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08090c"/><stop offset=".58" stop-color="#111319"/><stop offset="1" stop-color="#190b0d"/>
+    </linearGradient>
+    <radialGradient id="moon"><stop offset="0" stop-color="#d65b62"/><stop offset=".55" stop-color="#8f1e26"/><stop offset="1" stop-color="#8f1e26" stop-opacity="0"/></radialGradient>
+    <radialGradient id="warm"><stop offset="0" stop-color="#e9a34d" stop-opacity=".7"/><stop offset="1" stop-color="#e9a34d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="vig" cx=".5" cy=".5" r=".72"><stop offset=".42" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".72"/></radialGradient>
+    <pattern id="rain" width="42" height="92" patternUnits="userSpaceOnUse"><path d="M4 0L-8 38M26 44l-10 30" stroke="#c9d7e8" stroke-opacity=".11" stroke-width="1"/></pattern>
+    <filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="930" cy="210" r="170" fill="url(#moon)" opacity=".65"/>
+  <circle cx="930" cy="210" r="72" fill="#7a151c"/>
+  <path d="M0 490l160-84 140 54 130-110 160 98 150-72 140 88 170-54 150 80v140H0z" fill="#0a0b10" opacity=".9"/>
+  <path d="M0 530h1200v100H0z" fill="#08090c"/>
+  <g fill="#08090c">
+    <path d="M740 552c8-92 32-150 76-150s68 58 78 150z"/>
+    <circle cx="817" cy="348" r="38"/>
+    <path d="M772 327l22-37 23 37 23-37 22 37z"/>
+    <path d="M742 405l150-10-8-78-67-32-67 32z"/>
+    <path d="M752 420l-42 120 22 10 48-100zM882 420l42 120-22 10-48-100z"/>
+    <path d="M920 470l60 15-6 12-57-12z" fill="#c9d7e8"/>
+  </g>
+  <g opacity=".55">
+    <circle cx="360" cy="420" r="130" fill="url(#warm)" filter="url(#blur)"/>
+    <rect x="354" y="380" width="9" height="100" fill="#181513"/>
+    <rect x="340" y="366" width="38" height="46" rx="5" fill="#e9a34d" opacity=".8"/>
+  </g>
+  <rect width="1200" height="630" fill="url(#rain)"/>
+  <g fill="#e8a0b2" opacity=".7">
+    <ellipse cx="530" cy="230" rx="7" ry="3" transform="rotate(-25 530 230)"/>
+    <ellipse cx="690" cy="300" rx="6" ry="3" transform="rotate(40 690 300)"/>
+    <ellipse cx="1080" cy="320" rx="5" ry="2" transform="rotate(-30 1080 320)"/>
+    <ellipse cx="460" cy="370" rx="6" ry="2.5" transform="rotate(18 460 370)"/>
+    <ellipse cx="870" cy="145" rx="5" ry="2" transform="rotate(-12 870 145)"/>
+  </g>
+  <text x="80" y="152" fill="#c9c1b6" font-family="Manrope, Arial, sans-serif" font-size="12" letter-spacing="7" font-weight="600">A CINEMATIC SAMURAI EXPERIENCE</text>
+  <text x="72" y="300" fill="#f5f0e9" font-family="Cormorant Garamond, Georgia, serif" font-size="132" font-weight="600" letter-spacing="4">SAMURAI</text>
+  <line x1="80" y1="332" x2="550" y2="332" stroke="#8f1e26" stroke-width="1" opacity=".8"/>
+  <text x="80" y="384" fill="#e9a34d" font-family="Cormorant Garamond, Georgia, serif" font-size="42" letter-spacing="17">THE LAST RONIN</text>
+  <text x="80" y="450" fill="#a8a198" font-family="Manrope, Arial, sans-serif" font-size="13" letter-spacing="3.4">SIX CHAPTERS · ONE PATH · A FINAL DUEL</text>
+  <g transform="translate(80,484)">
+    <rect width="188" height="45" fill="#8f1e26"/>
+    <text x="94" y="28" text-anchor="middle" fill="#fff8f0" font-family="Manrope, Arial, sans-serif" font-size="10" letter-spacing="3" font-weight="600">BEGIN THE JOURNEY</text>
+  </g>
+  <rect width="1200" height="630" fill="url(#vig)"/>
+</svg>
