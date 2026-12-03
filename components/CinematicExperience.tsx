@@ -133,7 +133,11 @@ export default function CinematicExperience() {
         if (scrollY >= metrics.current[i].top - 2) chapter = i;
       }
       const metric = metrics.current[chapter] ?? metrics.current[0];
-      const local = clamp01((scrollY - metric.top) / metric.height);
+      // Progress through the window where this chapter occupies the screen,
+      // not through the full (taller) section. This keeps camera moves and
+      // choreography aligned with the copy the visitor is actually reading.
+      const span = Math.max(window.innerHeight * 0.4, metric.height - window.innerHeight);
+      const local = clamp01((scrollY - metric.top) / span);
       const storyEnd = Math.max(1, storyBottom.current - window.innerHeight);
       cinematicState.scroll = clamp01(scrollY / storyEnd);
       cinematicState.chapterFloat = chapter + local;

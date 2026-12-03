@@ -93,7 +93,10 @@ export function smoothstep(value: number): number {
 /** Interpolate the current chapter segment at its local 0–1 progress. */
 export function cameraAt(chapter: number, local: number): CameraKeyframe {
   const segment = CAMERA_SEGMENTS[Math.max(0, Math.min(CHAPTER_COUNT - 1, Math.floor(chapter)))];
-  const t = smoothstep(clamp01(local)) * (segment.length - 1);
+  // Arrive at the chapter's final framing while its copy is still on screen,
+  // then hold the shot. Without this the camera only reaches the subject after
+  // the text has scrolled away.
+  const t = smoothstep(clamp01(local / 0.7)) * (segment.length - 1);
   const index = Math.min(segment.length - 2, Math.floor(t));
   const mix = t - index;
   const a = segment[index];
@@ -120,9 +123,9 @@ export function duelChoreography(local: number): {
   approach: number;
   guard: number;
 } {
-  const approach = smoothstep(clamp01((local - 0.08) / 0.22));
-  const draw = smoothstep(clamp01((local - 0.3) / 0.2));
-  const clash = smoothstep(clamp01((local - 0.58) / 0.12));
-  const guard = smoothstep(clamp01((local - 0.7) / 0.12));
+  const approach = smoothstep(clamp01((local - 0.06) / 0.28));
+  const draw = smoothstep(clamp01((local - 0.34) / 0.24));
+  const clash = smoothstep(clamp01((local - 0.6) / 0.09));
+  const guard = smoothstep(clamp01((local - 0.72) / 0.1));
   return { draw, clash, approach, guard };
 }

@@ -7,7 +7,7 @@ Test runner: Playwright 1.65.2, Playwright-bundled Chromium, 1 worker, 180 s per
 
 ## Verdict
 
-The final automated run passed **10 of 10** tests in 4.8 minutes. Desktop, emulated-mobile, reduced-motion,
+The final automated run passed **10 of 10** tests in 6.7 minutes. Desktop, emulated-mobile, reduced-motion,
 keyboard and forced-WebGL-failure paths were exercised in a real browser. Screenshots were
 captured and opened for visual review for the hero, all six chapters, mobile hero, mobile duel
 and the static fallback.
@@ -53,6 +53,10 @@ Earlier runs exposed two real defects and one stale selector. All were fixed bef
 - The visual progress track used `role="progressbar"` while the chapter buttons sat inside it, producing invalid nested interactive semantics; the role moved to the track itself.
 - The sound button's visible text (“Sound off/on”) did not match its accessible name; the label now includes the visible text.
 - The sound test still matched the old label case-sensitively; the selector is now case-insensitive.
+- Chapter progress used the full tall section height, so camera moves and duel choreography
+  finished only after the copy had scrolled away. Progress now uses the visible scroll window,
+  and the camera reaches its final framing at 70 % of that window. The Chapter V duel is now
+  framed while the chapter copy is still on screen.
 
 ## Responsive coverage
 
@@ -71,18 +75,19 @@ Screenshots live in the git-ignored `screenshots/` directory and are regenerated
 | File | View | Observation |
 | --- | --- | --- |
 | `01-hero-desktop.png` | 1440 × 900 hero | Samurai silhouette, lanterns, rain, moon and title are legible; no clipping under the header |
-| `02-bamboo-forest.png` | Chapter I | Bamboo, torii and drifting leaves frame the text; copy remains readable over the scene |
-| `03-samurai-shrine.png` | Chapter II | Shrine, sakura and moonlight read clearly; text panel does not cover the subject |
-| `04-enemy-castle.png` | Chapter III | Fortress mass, torch glow and fog establish the threat; distant detail is soft but intentional |
-| `05-final-duel.png` | Chapter IV | Moonlit duel staging with wet-stone reflections; silhouettes separate from the background |
-| `06-sunrise-ending.png` | Chapter V | Warm sunrise gradient, silhouette and closing copy; ending CTAs visible |
+| `02-bamboo-forest.png` | Chapter II | Bamboo, torii and drifting leaves frame the text; copy remains readable over the scene |
+| `03-samurai-shrine.png` | Chapter III | Shrine, sakura and moonlight read clearly; text panel does not cover the subject |
+| `04-enemy-castle.png` | Chapter IV | Fortress mass, torch glow and fog establish the threat; distant detail is soft but intentional |
+| `05-final-duel.png` | Chapter V | Both warriors and the lit temple are framed while the chapter copy is still readable; the clash and sparks follow around 60 % |
+| `06-sunrise-ending.png` | Chapter VI | Warm sunrise gradient, silhouette and closing copy; ending CTAs visible |
 | `07-hero-mobile.png` | 390 × 844 | Title, CTA and header fit; no horizontal scroll; canvas fills the viewport |
 | `08-duel-mobile.png` | 390 × 844 duel | Character and copy stay inside the safe area on a narrow screen |
 | `09-webgl-fallback.png` | 1280 × 800, WebGL disabled | SVG village backdrop, readable story, static-edition notice, no canvas |
 
-Known visual weakness: on entering Chapter V the camera begins on the distant fortress before
-sweeping to the duel, so the first second of that chapter is less legible than the rest. It was
-accepted for this release rather than re-choreographed again; it is the first item to revisit.
+Known visual limitation: Chapter V opens with a fast camera approach from the fortress, so the
+first moments are a transit shot rather than the duel itself. The duel is fully framed by about
+40 % of the chapter, while the copy is still on screen. The camera pacing was retuned for this
+release after review showed the close-up previously arrived only as the next chapter entered.
 
 ## Accessibility evidence
 

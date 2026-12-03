@@ -24,7 +24,9 @@ async function scrollToChapter(page: Page, index: number) {
   await page.evaluate((chapterIndex) => {
     const section = document.querySelectorAll<HTMLElement>(".chapter")[chapterIndex];
     if (!section) return;
-    window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + window.innerHeight * 0.08 });
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const span = Math.max(window.innerHeight * 0.4, section.offsetHeight - window.innerHeight);
+    window.scrollTo({ top: top + span * 0.4 });
   }, index);
   await waitForScene(page, 1900);
 }
